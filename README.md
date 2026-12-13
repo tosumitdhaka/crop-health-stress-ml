@@ -1,11 +1,25 @@
+<div align="center">
+
 # Crop stress classification: why perfect F1 can mislead
+
+**Audit the shortcut behind a perfect crop-stress classification score.**
+
+[![Synthetic data](https://img.shields.io/badge/data-synthetic-E8792A?style=flat)](#data)
+[![Python](https://img.shields.io/badge/language-Python-2563EB?style=flat)](requirements.txt)
+[![License: MIT](https://img.shields.io/github/license/tosumitdhaka/crop-health-stress-ml?style=flat&color=16A34A)](LICENSE)
+
+[![GitHub Stars](https://img.shields.io/github/stars/tosumitdhaka/crop-health-stress-ml?style=flat&logo=github&color=F59E0B)](https://github.com/tosumitdhaka/crop-health-stress-ml/stargazers)
+
+**[1,200 synthetic rows](reports/metrics.json)** · **[3 features reproduce every label](#check-the-labels-yourself)**
+
+[Report](reports/capstone_report.md) · [Notebook](notebooks/capstone.ipynb) · [Results](#results) · [Reproduce](#reproduce-the-analysis)
+
+</div>
 
 A logistic regression model classified all 240 test rows correctly (F1 = 1.00). The catch?
 **Three input features reproduce every label in this synthetic dataset.**
 This capstone shows how to spot that shortcut, measure its effect and explain what the model learned.
 The result tells us how well the model recovered a labelling rule, not how accurately it detects stress in real crops.
-
-[Report](reports/capstone_report.md) · [Executed notebook](notebooks/capstone.ipynb) · [Metrics](reports/metrics.json) · [Reproduce the analysis](#reproduce-the-analysis) · [MIT license](LICENSE)
 
 ![Out-of-fold errors cluster near the synthetic label boundary](reports/figures/error_analysis.png)
 
