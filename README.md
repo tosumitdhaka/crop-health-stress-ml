@@ -76,10 +76,10 @@ print(f"{matches} / {len(rows)}")  # 1200 / 1200
 ```
 
 | Robustness / Ablation Check (Stratified 5-Fold CV, 960 Train Rows) | F1 (mean ± std) | ROC-AUC (mean ± std) |
-|---|---:|---:|
-| Baseline LR — all 13 features | `0.9685 ± 0.0127` | `0.9987 ± 0.0009` |
-| **Ablation LR — without `ndvi_mean`, `canopy_density`, `moisture_index` (10 features)** | **`0.7590 ± 0.0506`** | **`0.8992 ± 0.0208`** |
-| Spatial-block CV (5×5-cell blocks, final tuned 8-feature LR) | `0.9927 ± 0.0080` | `1.0000 ± 0.0000` |
+| --- | ---: | ---: |
+| Baseline LR — all 13 features | 0.9685 ± 0.0127 | 0.9987 ± 0.0009 |
+| **Ablation LR — without `ndvi_mean`, `canopy_density`, `moisture_index` (10 features)** | **0.7590 ± 0.0506** | **0.8992 ± 0.0208** |
+| Spatial-block CV (5×5-cell blocks, final tuned 8-feature LR) | 0.9927 ± 0.0080 | 1.0000 ± 0.0000 |
 
 ![Out-of-fold errors cluster near the synthetic label boundary](reports/figures/error_analysis.png)
 
@@ -92,35 +92,35 @@ All metrics below are verified directly from [`reports/metrics.json`](reports/me
 ### Cross-Validation (960 Training Rows, Stratified 5-Fold, Threshold `0.50`)
 
 | Model | F1 (mean ± std) | ROC-AUC (mean ± std) | Log-Loss | Fit Time |
-|---|---:|---:|---:|---:|
-| **Final: Tuned LR (L1, C = 13.92, balanced, 8 features)** | **`0.9941 ± 0.0055`** | **`1.0000 ± 0.0000`** | **`0.0122`** | — |
-| Tuned Logistic Regression (L1, C = 13.92, balanced, 13 features) | `0.9912 ± 0.0071` | `1.0000 ± 0.0000` | `0.0150` | — |
-| Tuned RBF SVM (C = 48.70, γ = 0.0191, balanced, 13 features) | `0.9777 ± 0.0104` | `0.9990 ± 0.0009` | `0.0507` | — |
-| Logistic Regression (baseline, 13 features) | `0.9685 ± 0.0127` | `0.9987 ± 0.0009` | `0.0695` | `0.2 s` |
-| RBF SVM (baseline) | `0.9510 ± 0.0117` | `0.9959 ± 0.0016` | `0.0800` | `0.3 s` |
-| XGBoost | `0.9361 ± 0.0176` | `0.9941 ± 0.0033` | `0.1011` | `0.7 s` |
-| LightGBM | `0.9250 ± 0.0135` | `0.9934 ± 0.0027` | `0.1469` | `1.1 s` |
-| Random Forest | `0.8920 ± 0.0288` | `0.9819 ± 0.0064` | `0.2023` | `4.5 s` |
-| Dummy (majority class) | `0.0000 ± 0.0000` | `0.5000 ± 0.0000` | `12.6153` | `0.1 s` |
+| --- | ---: | ---: | ---: | ---: |
+| **Final: Tuned LR (L1, C = 13.92, balanced, 8 features)** | **0.9941 ± 0.0055** | **1.0000 ± 0.0000** | **0.0122** | — |
+| Tuned Logistic Regression (L1, C = 13.92, balanced, 13 features) | 0.9912 ± 0.0071 | 1.0000 ± 0.0000 | 0.0150 | — |
+| Tuned RBF SVM (C = 48.70, γ = 0.0191, balanced, 13 features) | 0.9777 ± 0.0104 | 0.9990 ± 0.0009 | 0.0507 | — |
+| Logistic Regression (baseline, 13 features) | 0.9685 ± 0.0127 | 0.9987 ± 0.0009 | 0.0695 | 0.2 s |
+| RBF SVM (baseline) | 0.9510 ± 0.0117 | 0.9959 ± 0.0016 | 0.0800 | 0.3 s |
+| XGBoost | 0.9361 ± 0.0176 | 0.9941 ± 0.0033 | 0.1011 | 0.7 s |
+| LightGBM | 0.9250 ± 0.0135 | 0.9934 ± 0.0027 | 0.1469 | 1.1 s |
+| Random Forest | 0.8920 ± 0.0288 | 0.9819 ± 0.0064 | 0.2023 | 4.5 s |
+| Dummy (majority class) | 0.0000 ± 0.0000 | 0.5000 ± 0.0000 | 12.6153 | 0.1 s |
 
 ### Held-Out Test Set (240 Rows, Final F2-Optimized Threshold `0.47`)
 
 | Model | Accuracy | Precision | Recall | F1 | ROC-AUC | TN / FP / FN / TP |
-|---|---:|---:|---:|---:|---:|---|
-| **Final: Tuned LR (8 features, thr `0.47`)** | **`1.0000`** | **`1.0000`** | **`1.0000`** | **`1.0000`** | **`1.0000`** | `156 / 0 / 0 / 84` |
-| Baseline LR (untuned, 13 features, thr `0.50`) | `0.9708` | `0.9753` | `0.9405` | `0.9576` | `0.9981` | `154 / 2 / 5 / 79` |
-| Dummy (majority class) | `0.6500` | `0.0000` | `0.0000` | `0.0000` | `0.5000` | `156 / 0 / 84 / 0` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Final: Tuned LR (8 features, thr 0.47)** | **1.0000** | **1.0000** | **1.0000** | **1.0000** | **1.0000** | **156 / 0 / 0 / 84** |
+| Baseline LR (untuned, 13 features, thr 0.50) | 0.9708 | 0.9753 | 0.9405 | 0.9576 | 0.9981 | 154 / 2 / 5 / 79 |
+| Dummy (majority class) | 0.6500 | 0.0000 | 0.0000 | 0.0000 | 0.5000 | 156 / 0 / 84 / 0 |
 
 Gain over untuned baseline LR on test: **+0.0424 F1**, **+0.0595 recall** (`5` missed stressed plots → `0`), **+0.0019 ROC-AUC**.
 
 ### Feature Explainability & Spatial Aggregation
 
 | Feature (Final 8-Feature Model) | Mean \|SHAP\| (log-odds) | Permutation ROC-AUC Drop (30 repeats) | Role |
-|---|---:|---:|---|
-| **`ndvi_mean`** | **`42.7576`** | **`0.3510 ± 0.0363`** | Primary label-rule driver (`0.5` weight) |
-| **`canopy_density`** | **`23.7973`** | **`0.1136 ± 0.0151`** | Secondary label-rule driver (`0.3` weight) |
-| **`moisture_index`** | **`19.6177`** | **`0.0691 ± 0.0096`** | Tertiary label-rule driver (`0.2` weight) |
-| Remaining 5 features (`nir_reflectance`, `red_edge_2`, `soil_brightness`, `ndvi_std`, `red_edge_1`) | `0.0483–0.3077` | `0.0000` | Negligible contribution after L1 regularization |
+| --- | ---: | ---: | --- |
+| **`ndvi_mean`** | **42.7576** | **0.3510 ± 0.0363** | Primary label-rule driver (0.5 weight) |
+| **`canopy_density`** | **23.7973** | **0.1136 ± 0.0151** | Secondary label-rule driver (0.3 weight) |
+| **`moisture_index`** | **19.6177** | **0.0691 ± 0.0096** | Tertiary label-rule driver (0.2 weight) |
+| Remaining 5 features (`nir_reflectance`, `red_edge_2`, `soil_brightness`, `ndvi_std`, `red_edge_1`) | 0.0483–0.3077 | 0.0000 | Negligible contribution after L1 regularization |
 
 - **Spatial Field Mapping**: `379 / 400` grid cells occupied (`21` empty), categorized into **Low** (`145`, 38.3%), **Moderate** (`127`, 33.5%), **High** (`67`, 17.7%), and **Critical** (`40`, 10.6%) severity tiers. Predicted vs. observed cell stress rates correlate at `r = 0.9942`; Moran's I = `-0.0075` (`p = 0.543`), confirming no spatial clustering in the synthetic grid.
 
@@ -158,12 +158,12 @@ Gain over untuned baseline LR on test: **+0.0424 F1**, **+0.0595 recall** (`5` m
 ## Dataset & Limitations
 
 | Property | Verified Value |
-|---|---|
-| **Shape** | `1,200 × 16` (`13` spectral/canopy features, `grid_x`, `grid_y`, `crop_health_label`) |
-| **Class Balance** | `780` Healthy (65.0%) · `420` Stressed (35.0%) |
-| **Data Quality** | `0` missing values · `0` duplicate rows · `0` IQR outliers |
-| **Grid Coverage** | `20 × 20` grid; `379` cells occupied, `21` empty; `1–11` obs/cell (mean `3.17`) |
-| **Synthetic Anomalies** | `52` `ndvi_max` and `4` `evi` values `> 1.0`; NIR reflectance uncorrelated with NDVI (`r = 0.003`) |
+| --- | --- |
+| **Shape** | 1,200 × 16 (13 spectral/canopy features, `grid_x`, `grid_y`, `crop_health_label`) |
+| **Class Balance** | 780 Healthy (65.0%) · 420 Stressed (35.0%) |
+| **Data Quality** | 0 missing values · 0 duplicate rows · 0 IQR outliers |
+| **Grid Coverage** | 20 × 20 grid; 379 cells occupied, 21 empty; 1–11 obs/cell (mean 3.17) |
+| **Synthetic Anomalies** | 52 `ndvi_max` and 4 `evi` values > 1.0; NIR reflectance uncorrelated with NDVI (r = 0.003) |
 
 - **Synthetic target rule**: Test F1 = `1.0000` proves rule recovery, not real-world agronomic generalization.
 - **Physical & spatial limits**: Single simulated field and date, no crop type/weather/soil/temporal covariates, physically out-of-range indices, and near-zero spatial autocorrelation (`Moran's I = -0.0075`). Production deployment would require scouted ground-truth labels, calibrated reflectance bands, multi-date flights, and field-level holdout validation.
